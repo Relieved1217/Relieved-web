@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致我的女孩 郑凌欣 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #ffeef8, #e6e6ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(255, 150, 180, 0.3);
+            max-width: 450px;
+            width: 100%;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* 视频容器：固定高度，居中裁切 */
+        .media-container {
+            width: 100%;
+            height: 450px; /* 卡片高度不变 */
+            overflow: hidden;
+            background: #000;
+            position: relative;
+        }
+
+        /* 关键：视频自动裁切、人脸居中，不拉伸 */
+        #myVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 自动裁切多余部分 */
+            object-position: center top; /* 重点：人脸靠上居中，不挡脸 */
+            display: block;
+        }
+
+        /* 播放/暂停按钮 */
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 100, 150, 0.8);
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2; /* 按钮在视频上层 */
+        }
+
+        .play-btn:hover {
+            background: rgba(255, 100, 150, 1);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .play-btn.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        h1 {
+            color: #ff7ba9;
+            font-size: 28px;
+            margin: 15px 0;
+        }
+
+        .info {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.8;
+            margin: 15px 0;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #ffcce0;
+            color: #ff5588;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        .heart {
+            color: #ff4477;
+            animation: beat 1s infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .footer {
+            margin-top: 20px;
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* 爱心飘落 */
+        .falling-heart {
+            position: fixed;
+            top: -20px;
+            color: #ff7ba9;
+            font-size: 20px;
+            opacity: 0.8;
+            animation: fall linear forwards;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="media-container">
+            <!-- 视频：人脸自动靠上居中，不挡脸 -->
+            <video id="myVideo" src="video.mp4" muted loop playsinline></video>
+            <button id="playBtn" class="play-btn">▶</button>
+        </div>
+        <div class="content">
+            <h1>致 郑凌欣 💖</h1>
+            <div class="info">
+                <p>🎂 生日：2006年9月23日</p>
+                <p>♎ 星座：天秤座</p>
+                <p class="heart">你是我世界里最温柔的光 ✨</p>
+            </div>
+            <div>
+                <span class="tag">霸气郑总</span>
+                <span class="tag">小蛋糕</span>
+                <span class="tag">甜妹</span>
+            </div>
+            <div class="footer">
+                我想和你一辈子在一起，郑凌欣
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 播放/暂停控制
+        const video = document.getElementById('myVideo');
+        const playBtn = document.getElementById('playBtn');
+
+        playBtn.addEventListener('click', () => {
+            if (video.paused) {
+                video.play();
+                playBtn.textContent = '⏸';
+                playBtn.classList.add('hidden');
+            } else {
+                video.pause();
+                playBtn.textContent = '▶';
+                playBtn.classList.remove('hidden');
+            }
+        });
+
+        video.addEventListener('pause', () => {
+            playBtn.textContent = '▶';
+            playBtn.classList.remove('hidden');
+        });
+
+        video.addEventListener('play', () => {
+            playBtn.classList.add('hidden');
+        });
+
+        // 爱心飘落
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('falling-heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
